@@ -1,23 +1,87 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
       "blocks": {
-        "slide-1": { "type": "slide", "settings": {} },
-        "slide-2": { "type": "slide", "settings": {} },
-        "slide-3": { "type": "slide", "settings": {} }
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "heading": "We turn every event into a distinctively",
+            "highlight": "extraordinary experience.",
+            "button_label": "Learn more",
+            "button_link": ""
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "heading": "We turn every event into a distinctively",
+            "highlight": "extraordinary experience",
+            "button_label": "Learn more",
+            "button_link": ""
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "heading": "We turn every event into a distinctively",
+            "highlight": "extraordinary experience",
+            "button_label": "Learn more",
+            "button_link": ""
+          }
+        }
       },
-      "block_order": ["slide-1", "slide-2", "slide-3"],
-      "settings": {}
+      "block_order": [
+        "slide-1",
+        "slide-2",
+        "slide-3"
+      ],
+      "settings": {
+        "overlay_opacity": 55,
+        "height": 520,
+        "autoplay": true,
+        "interval": 6,
+        "accent_color": "#8bb53e"
+      }
     },
     "welcome": {
       "type": "image-with-text",
-      "settings": {}
+      "settings": {
+        "image_position": "left",
+        "heading": "Welcome",
+        "text": "<p>ATOM Marketing Consultancy believes that a business succeeds not because it is long established or because it is big, but because there are men and women in it who live it, sleep it, dream it, and build great future plans for it.</p><p>Good management is the art of making problems so interesting and their solutions so constructive that everyone wants to get to work and deal with them. Hence our professional team promise only what we can deliver and delivering more than what we promise.</p><p>We at ATOM have an impenetrable and strong team of competent staff and partners who are fully committed. We believe that for a project be marketed and executed successfully, targeting the right audience is key. This can only be achieved with a close-knit relationship and a complete understanding of the client’s needs and wants.</p>",
+        "button_label": "",
+        "button_link": "",
+        "background_color": "#ffffff",
+        "accent_color": "#8bb53e"
+      }
     },
     "services": {
       "type": "featured-collection",
-      "settings": {}
+      "settings": {
+        "heading": "Our services",
+        "collection": "",
+        "products_to_show": 3,
+        "columns": 3,
+        "show_price": false,
+        "show_description": true,
+        "show_view_all": true,
+        "accent_color": "#8bb53e"
+      }
     }
   },
-  "order": ["hero", "welcome", "services"]
+  "order": [
+    "hero",
+    "welcome",
+    "services"
+  ]
 }
