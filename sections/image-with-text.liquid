@@ -1,0 +1,173 @@
+{%- comment -%}
+  Image with text: image on one side, heading, text and button on the other.
+  Used for the ATOM "Welcome" block. With no image chosen it uses the mockup's
+  centered layout: green uppercase heading over centered paragraphs.
+{%- endcomment -%}
+
+{%- liquid
+  assign has_image = false
+  if section.settings.image != blank
+    assign has_image = true
+  endif
+-%}
+
+<section
+  class="atom-iwt full-width{% unless has_image %} atom-iwt--centered{% endunless %}{% if section.settings.image_position == 'right' %} atom-iwt--reverse{% endif %}"
+  id="iwt-{{ section.id }}"
+  style="--iwt-bg: {{ section.settings.background_color }}; --iwt-accent: {{ section.settings.accent_color }};"
+>
+  <div class="atom-iwt__inner">
+    {%- if has_image -%}
+      <div class="atom-iwt__media">
+        {{
+          section.settings.image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'lazy',
+            widths: '500, 800, 1100, 1400',
+            sizes: '(min-width: 750px) 50vw, 100vw'
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="atom-iwt__content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="atom-iwt__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="atom-iwt__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="atom-btn" href="{{ section.settings.button_link }}" style="--hero-accent: {{ section.settings.accent_color }};">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .atom-iwt {
+    background: var(--iwt-bg, #fff);
+    padding: 4.5rem 1.25rem 5rem;
+  }
+  .atom-iwt__inner {
+    max-width: 71.25rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .atom-iwt--reverse .atom-iwt__media {
+    order: 2;
+  }
+  @media (max-width: 749px) {
+    .atom-iwt__inner {
+      grid-template-columns: 1fr;
+    }
+    .atom-iwt--reverse .atom-iwt__media {
+      order: 0;
+    }
+  }
+  .atom-iwt__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .atom-iwt__heading {
+    margin: 0 0 2rem;
+    text-transform: uppercase;
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: var(--iwt-accent, #8bb53e);
+  }
+  .atom-iwt__text {
+    color: #555;
+    font-size: 0.85rem;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .atom-iwt__text p + p {
+    margin-top: 1.25rem;
+  }
+  .atom-iwt__text:last-child {
+    margin-bottom: 0;
+  }
+
+  /* No image: centered, text-only layout from the mockup. */
+  .atom-iwt--centered .atom-iwt__inner {
+    grid-template-columns: 1fr;
+  }
+  .atom-iwt--centered .atom-iwt__content {
+    max-width: 58rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image with text",
+  "tag": "div",
+  "class": "section-image-with-text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Leave empty for the centered text layout."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>ATOM Marketing Consultancy believes that a business succeeds not because it is long established or because it is big, but because there are men and women in it who live it, sleep it, dream it, and build great future plans for it.</p><p>Good management is the art of making problems so interesting and their solutions so constructive that everyone wants to get to work and deal with them. Hence our professional team promise only what we can deliver and delivering more than what we promise.</p><p>We at ATOM have an impenetrable and strong team of competent staff and partners who are fully committed. We believe that for a project be marketed and executed successfully, targeting the right audience is key. This can only be achieved with a close-knit relationship and a complete understanding of the client’s needs and wants.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "info": "The button shows when both a label and a link are set."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#8bb53e"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

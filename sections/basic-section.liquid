@@ -1,0 +1,130 @@
+{% comment %}
+  Basic section: heading, text and an optional button.
+{% endcomment %}
+
+<div
+  class="basic-section full-width"
+  style="--basic-section-bg: {{ section.settings.background_color }}; --basic-section-text: {{ section.settings.text_color }};"
+>
+  <div class="basic-section__inner basic-section__inner--{{ section.settings.alignment }}">
+    {% if section.settings.heading != blank %}
+      <h2 class="basic-section__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+
+    {% if section.settings.text != blank %}
+      <div class="basic-section__text">{{ section.settings.text }}</div>
+    {% endif %}
+
+    {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+      <a class="basic-section__button" href="{{ section.settings.button_link }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .basic-section {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    background-color: var(--basic-section-bg);
+    color: var(--basic-section-text);
+    padding: 64px 0;
+  }
+
+  .basic-section__inner {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 24px;
+  }
+
+  .basic-section__inner--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .basic-section__inner--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .basic-section__text {
+    max-width: 65ch;
+    line-height: 1.5;
+  }
+
+  .basic-section__button {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 10px 20px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .basic-section__button:hover {
+    background-color: var(--basic-section-text);
+    color: var(--basic-section-bg);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Basic section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your heading here"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Add a short description to tell customers about your brand or products.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#202223"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Basic section"
+    }
+  ]
+}
+{% endschema %}

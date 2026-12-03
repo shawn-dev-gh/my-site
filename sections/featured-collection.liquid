@@ -1,0 +1,226 @@
+{%- comment -%}
+  Featured collection: heading plus a grid of products from a chosen collection.
+  Styled like the "Our Services" row in the ATOM PSD.
+{%- endcomment -%}
+
+{%- liquid
+  assign fc_collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+-%}
+
+<section
+  class="atom-featured full-width"
+  id="featured-{{ section.id }}"
+  style="--fc-columns: {{ section.settings.columns }}; --fc-accent: {{ section.settings.accent_color }};"
+>
+  <div class="atom-featured__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="atom-featured__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <ul class="atom-featured__grid" role="list">
+      {%- if fc_collection != blank and fc_collection.products_count > 0 -%}
+        {%- for product in fc_collection.products limit: limit -%}
+          <li class="atom-card">
+            <a href="{{ product.url }}" class="atom-card__link">
+              <div class="atom-card__media">
+                {%- if product.featured_image -%}
+                  {{
+                    product.featured_image
+                    | image_url: width: 800
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300, 500, 800',
+                      sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+                      alt: product.featured_image.alt | default: product.title
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'atom-card__placeholder' }}
+                {%- endif -%}
+              </div>
+              <h3 class="atom-card__title">{{ product.title | escape }}</h3>
+            </a>
+            {%- if section.settings.show_price -%}
+              <p class="atom-card__price">{{ product.price | money }}</p>
+            {%- endif -%}
+            {%- if section.settings.show_description and product.description != blank -%}
+              <p class="atom-card__text">{{ product.description | strip_html | truncatewords: 22 }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%}
+          Default content from the ATOM mockup, shown until a collection is chosen.
+        {%- endcomment -%}
+        {%- liquid
+          assign demo_images = 'atom-service-events.jpg,atom-service-manpower.jpg,atom-service-talents.jpg' | split: ','
+          assign demo_titles = 'Events Sounds & Lighting|Manpower Solutions|Models & Talents' | split: '|'
+        -%}
+        {%- for i in (1..limit) -%}
+          {%- assign n = forloop.index0 | modulo: 3 -%}
+          <li class="atom-card">
+            <div class="atom-card__media">
+              <img src="{{ demo_images[n] | asset_url }}" alt="" width="361" height="333" loading="lazy">
+            </div>
+            <h3 class="atom-card__title">{{ demo_titles[n] | escape }}</h3>
+            {%- if section.settings.show_description -%}
+              <p class="atom-card__text">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in
+                nunc nec ligula consectetur mollis in vel justo.
+              </p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if section.settings.show_view_all and fc_collection != blank -%}
+      <p class="atom-featured__cta">
+        <a class="atom-btn" href="{{ fc_collection.url }}" style="--hero-accent: {{ section.settings.accent_color }};">View all</a>
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .atom-featured {
+    padding: 4.5rem 1.25rem 5rem;
+  }
+  .atom-featured__inner {
+    max-width: 71.25rem;
+    margin: 0 auto;
+  }
+  .atom-featured__heading {
+    margin: 0 0 3rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: var(--fc-accent, #8bb53e);
+  }
+  .atom-featured__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--fc-columns, 3), minmax(0, 1fr));
+    gap: 2.5rem 1.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  @media (max-width: 749px) {
+    .atom-featured__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .atom-card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .atom-card__media {
+    aspect-ratio: 361 / 333;
+    overflow: hidden;
+    background: #f2f2f2;
+  }
+  .atom-card__media img,
+  .atom-card__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .atom-card:hover img {
+    transform: scale(1.04);
+  }
+  .atom-card__title {
+    margin: 1.5rem 0 1.25rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #333;
+    transition: color 0.2s ease;
+  }
+  .atom-card:hover .atom-card__title {
+    color: var(--fc-accent, #8bb53e);
+  }
+  .atom-card__price {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+  }
+  .atom-card__text {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.7;
+  }
+  .atom-featured__cta {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "div",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our services"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Until a collection is chosen, the ATOM service images are shown."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show \"View all\" button",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#8bb53e"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}
